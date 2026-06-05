@@ -1,30 +1,53 @@
 import { FC, useState, SyntheticEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { forgotPasswordApi } from '@api';
 import { ForgotPasswordUI } from '@ui-pages';
+import { useDispatch, useSelector } from '../../services/store';
+import {
+  forgotPassword,
+  selectPasswordError,
+  selectPasswordRequest
+} from '../../services/slices/authSlice';
+import { routes } from '../../utils/routes';
+import { isValidEmail } from '../../utils/validation';
 
 export const ForgotPassword: FC = () => {
+  const dispatch = useDispatch();
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<Error | null>(null);
+  const [formError, setFormError] = useState('');
+  const passwordError = useSelector(selectPasswordError);
+  const passwordRequest = useSelector(selectPasswordRequest);
 
   const navigate = useNavigate();
 
-  const handleSubmit = (e: SyntheticEvent) => {
+  const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
+    setFormError('');
 
-    setError(null);
-    forgotPasswordApi({ email })
-      .then(() => {
-        localStorage.setItem('resetPassword', 'true');
-        navigate('/reset-password', { replace: true });
-      })
-      .catch((err) => setError(err));
+    if (passwordRequest) {
+      return;
+    }
+
+    if (!email) {
+      setFormError('Введите e-mail');
+      return;
+    }
+
+    if (!isValidEmail(email)) {
+      setFormError('Проверьте e-mail');
+      return;
+    }
+
+    const result = await dispatch(forgotPassword({ email: email.trim() }));
+
+    if (forgotPassword.fulfilled.match(result)) {
+      navigate(routes.resetPassword, { replace: true });
+    }
   };
 
   return (
     <ForgotPasswordUI
-      errorText={error?.message}
+      errorText={formError || passwordError || ''}
       email={email}
       setEmail={setEmail}
       handleSubmit={handleSubmit}

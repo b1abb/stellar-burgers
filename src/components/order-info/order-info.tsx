@@ -1,23 +1,47 @@
-import { FC, useMemo } from 'react';
-import { Preloader } from '../ui/preloader';
-import { OrderInfoUI } from '../ui/order-info';
+import { FC, useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
+import { Preloader, OrderInfoUI } from '@ui';
 import { TIngredient } from '@utils-types';
+import { useDispatch, useSelector } from '../../services/store';
+import { selectIngredients } from '../../services/slices/ingredientsSlice';
+import { selectFeedOrderByNumber } from '../../services/slices/feedSlice';
+import { selectProfileOrderByNumber } from '../../services/slices/profileOrdersSlice';
+import {
+  fetchOrderByNumber,
+  selectOrderInfo,
+  selectOrderInfoError,
+  selectOrderInfoLoading
+} from '../../services/slices/orderInfoSlice';
 
 export const OrderInfo: FC = () => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0
-  };
+  const dispatch = useDispatch();
+  const { number } = useParams();
+  const orderNumber = Number(number);
+  const ingredients: TIngredient[] = useSelector(selectIngredients);
+  const orderFromFeed = useSelector((state) =>
+    selectFeedOrderByNumber(state, orderNumber)
+  );
+  const orderFromProfile = useSelector((state) =>
+    selectProfileOrderByNumber(state, orderNumber)
+  );
+  const orderFromRequest = useSelector(selectOrderInfo);
+  const isLoading = useSelector(selectOrderInfoLoading);
+  const error = useSelector(selectOrderInfoError);
+  const orderData =
+    orderFromFeed ||
+    orderFromProfile ||
+    (orderFromRequest?.number === orderNumber ? orderFromRequest : null);
 
-  const ingredients: TIngredient[] = [];
+  useEffect(() => {
+    if (!orderData && orderNumber) {
+      const request = dispatch(fetchOrderByNumber(orderNumber));
 
-  /* Готовим данные для отображения */
+      return () => {
+        request.abort();
+      };
+    }
+  }, [dispatch, orderData, orderNumber]);
+
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;
 
@@ -58,6 +82,14 @@ export const OrderInfo: FC = () => {
       total
     };
   }, [orderData, ingredients]);
+
+  if (isLoading && !orderData) {
+    return <Preloader />;
+  }
+
+  if (error) {
+    return <p className='text text_type_main-medium'>{error}</p>;
+  }
 
   if (!orderInfo) {
     return <Preloader />;

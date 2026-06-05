@@ -1,10 +1,10 @@
-import { TOrder } from '@utils-types';
+import { TConstructorItems, TOrderModalData } from '@utils-types';
 
 export type BurgerConstructorUIProps = {
-  constructorItems: any;
+  constructorItems: TConstructorItems;
   orderRequest: boolean;
   price: number;
-  orderModalData: TOrder | null;
+  orderModalData: TOrderModalData | null;
   onOrderClick: () => void;
   closeOrderModal: () => void;
 };

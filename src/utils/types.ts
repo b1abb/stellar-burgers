@@ -1,7 +1,7 @@
 export type TIngredient = {
   _id: string;
   name: string;
-  type: string;
+  type: 'bun' | 'sauce' | 'main';
   proteins: number;
   fat: number;
   carbohydrates: number;
@@ -16,9 +16,11 @@ export type TConstructorIngredient = TIngredient & {
   id: string;
 };
 
+export type TOrderStatus = 'created' | 'pending' | 'done' | 'cancelled';
+
 export type TOrder = {
   _id: string;
-  status: string;
+  status: TOrderStatus;
   name: string;
   createdAt: string;
   updatedAt: string;
@@ -35,6 +37,15 @@ export type TOrdersData = {
 export type TUser = {
   email: string;
   name: string;
+};
+
+export type TConstructorItems = {
+  bun: TIngredient | null;
+  ingredients: TConstructorIngredient[];
+};
+
+export type TOrderModalData = {
+  number: number;
 };
 
 export type TTabMode = 'bun' | 'sauce' | 'main';

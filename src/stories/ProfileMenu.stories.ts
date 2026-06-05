@@ -1,5 +1,6 @@
 import { ProfileMenuUI } from '@ui';
 import type { Meta, StoryObj } from '@storybook/react';
+import { routes } from '../utils/routes';
 
 const meta = {
   title: 'Example/ProfileMenu',
@@ -17,7 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const DefaultProfileMenu: Story = {
   args: {
-    pathname: '/profile',
+    pathname: routes.profile,
     handleLogout: () => {}
   }
 };

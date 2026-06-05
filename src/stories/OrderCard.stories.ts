@@ -1,5 +1,6 @@
 import { OrderCardUI } from '@ui';
 import type { Meta, StoryObj } from '@storybook/react';
+import { routes } from '../utils/routes';
 
 const meta = {
   title: 'Example/OrderCard',
@@ -22,7 +23,7 @@ export const DefaultOrderCard: Story = {
         {
           _id: '111',
           name: 'Булка',
-          type: 'top',
+          type: 'bun',
           proteins: 12,
           fat: 33,
           carbohydrates: 22,
@@ -37,7 +38,7 @@ export const DefaultOrderCard: Story = {
         {
           _id: '111',
           name: 'Булка',
-          type: 'top',
+          type: 'bun',
           proteins: 12,
           fat: 33,
           carbohydrates: 22,
@@ -50,7 +51,7 @@ export const DefaultOrderCard: Story = {
         {
           _id: '111',
           name: 'Начинка',
-          type: 'top',
+          type: 'main',
           proteins: 12,
           fat: 33,
           carbohydrates: 22,
@@ -65,7 +66,7 @@ export const DefaultOrderCard: Story = {
       total: 2,
       date: new Date('2024-01-25'),
       _id: '32',
-      status: 'ready',
+      status: 'done',
       name: 'Начинка',
       createdAt: '',
       updatedAt: '',
@@ -73,11 +74,12 @@ export const DefaultOrderCard: Story = {
       ingredients: ['Булка', 'Начинка']
     },
     maxIngredients: 5,
+    isProfileOrder: false,
     locationState: {
       background: {
         hash: '',
         key: 'eitkep27',
-        pathname: '/',
+        pathname: routes.constructor,
         search: '',
         state: null
       }

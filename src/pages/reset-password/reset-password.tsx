@@ -1,35 +1,59 @@
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { resetPasswordApi } from '@api';
 import { ResetPasswordUI } from '@ui-pages';
+import { useDispatch, useSelector } from '../../services/store';
+import {
+  resetPassword,
+  selectPasswordError,
+  selectPasswordRequest
+} from '../../services/slices/authSlice';
+import { routes } from '../../utils/routes';
+import { isValidPassword } from '../../utils/validation';
 
 export const ResetPassword: FC = () => {
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [token, setToken] = useState('');
-  const [error, setError] = useState<Error | null>(null);
+  const [formError, setFormError] = useState('');
+  const passwordError = useSelector(selectPasswordError);
+  const passwordRequest = useSelector(selectPasswordRequest);
 
-  const handleSubmit = (e: SyntheticEvent) => {
+  const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
-    setError(null);
-    resetPasswordApi({ password, token })
-      .then(() => {
-        localStorage.removeItem('resetPassword');
-        navigate('/login');
-      })
-      .catch((err) => setError(err));
+    setFormError('');
+
+    if (passwordRequest) {
+      return;
+    }
+
+    if (!password || !token) {
+      setFormError('Введите новый пароль и код из письма');
+      return;
+    }
+
+    if (!isValidPassword(password)) {
+      setFormError('Пароль должен быть не короче 6 символов');
+      return;
+    }
+
+    const result = await dispatch(resetPassword({ password, token }));
+
+    if (resetPassword.fulfilled.match(result)) {
+      navigate(routes.login);
+    }
   };
 
   useEffect(() => {
     if (!localStorage.getItem('resetPassword')) {
-      navigate('/forgot-password', { replace: true });
+      navigate(routes.forgotPassword, { replace: true });
     }
   }, [navigate]);
 
   return (
     <ResetPasswordUI
-      errorText={error?.message}
+      errorText={formError || passwordError || ''}
       password={password}
       token={token}
       setPassword={setPassword}

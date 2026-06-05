@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC } from 'react';
 import {
   Input,
   Button,
@@ -7,6 +7,7 @@ import {
 import styles from '../common.module.css';
 import { Link } from 'react-router-dom';
 import { RegisterUIProps } from './type';
+import { routes } from '../../../../utils/routes';
 
 export const RegisterUI: FC<RegisterUIProps> = ({
   errorText,
@@ -72,7 +73,7 @@ export const RegisterUI: FC<RegisterUIProps> = ({
       </form>
       <div className={`${styles.question} text text_type_main-default pb-6`}>
         Уже зарегистрированы?
-        <Link to='/login' className={`pl-2 ${styles.link}`}>
+        <Link to={routes.login} className={`pl-2 ${styles.link}`}>
           Войти
         </Link>
       </div>
