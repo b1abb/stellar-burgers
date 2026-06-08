@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "name": "Краторный бургер",
+  "order": {
+    "_id": "order-id",
+    "status": "done",
+    "name": "Краторный бургер",
+    "owner": {
+      "name": "Test User",
+      "email": "test@example.com",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
+    "number": 12345,
+    "price": 2934
+  }
+}
