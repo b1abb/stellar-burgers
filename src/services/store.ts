@@ -13,7 +13,7 @@ import profileOrdersReducer from './slices/profileOrdersSlice';
 import orderInfoReducer from './slices/orderInfoSlice';
 import authReducer from './slices/authSlice';
 
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
   ingredients: ingredientsReducer,
   burgerConstructor: burgerConstructorReducer,
   order: orderReducer,
