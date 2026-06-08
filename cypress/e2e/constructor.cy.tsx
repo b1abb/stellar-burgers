@@ -1,28 +1,22 @@
-const API_URL = 'https://norma.education-services.ru/api';
-
 const bunName = 'Краторная булка N-200i';
 const mainName = 'Биокотлета из марсианской Магнолии';
 const sauceName = 'Соус Spicy-X';
 
-const addIngredient = (name: string) => {
-  cy.contains('li', name).contains('button', 'Добавить').click();
-};
-
 describe('Страница конструктора бургера', () => {
   beforeEach(() => {
-    cy.intercept('GET', `${API_URL}/ingredients`, {
+    cy.intercept('GET', '**/api/ingredients', {
       fixture: 'ingredients.json'
     }).as('getIngredients');
-    cy.intercept('GET', `${API_URL}/auth/user`, {
+    cy.intercept('GET', '**/api/auth/user', {
       fixture: 'user.json'
     }).as('getUser');
-    cy.intercept('POST', `${API_URL}/orders`, {
+    cy.intercept('POST', '**/api/orders', {
       fixture: 'order.json'
     }).as('createOrder');
-    cy.intercept('GET', `${API_URL}/orders/all`, {
+    cy.intercept('GET', '**/api/orders/all', {
       fixture: 'orders.json'
     }).as('getOrdersAll');
-    cy.intercept('GET', `${API_URL}/orders`, {
+    cy.intercept('GET', '**/api/orders', {
       body: {
         success: true,
         orders: []
@@ -34,12 +28,14 @@ describe('Страница конструктора бургера', () => {
   });
 
   it('добавляет булку и начинку в конструктор', () => {
-    addIngredient(bunName);
-    addIngredient(mainName);
+    cy.addIngredient(bunName);
+    cy.addIngredient(mainName);
 
-    cy.contains(`${bunName} (верх)`).should('exist');
-    cy.contains(`${bunName} (низ)`).should('exist');
-    cy.contains(mainName).should('exist');
+    cy.get('[data-cy=burger-constructor]').within(() => {
+      cy.contains(`${bunName} (верх)`).should('exist');
+      cy.contains(`${bunName} (низ)`).should('exist');
+      cy.contains(mainName).should('exist');
+    });
   });
 
   it('открывает модальное окно ингредиента и показывает его данные', () => {
@@ -79,9 +75,9 @@ describe('Страница конструктора бургера', () => {
     cy.wait('@getIngredients');
     cy.wait('@getUser');
 
-    addIngredient(bunName);
-    addIngredient(mainName);
-    addIngredient(sauceName);
+    cy.addIngredient(bunName);
+    cy.addIngredient(mainName);
+    cy.addIngredient(sauceName);
 
     cy.contains('button', 'Оформить заказ').click();
     cy.wait('@createOrder');
@@ -92,8 +88,10 @@ describe('Страница конструктора бургера', () => {
     cy.get('#modals').find('button').click();
     cy.get('#modals').contains('12345').should('not.exist');
 
-    cy.contains('Выберите начинку').should('exist');
-    cy.contains('Выберите булки').should('exist');
+    cy.get('[data-cy=burger-constructor]').within(() => {
+      cy.contains('Выберите начинку').should('exist');
+      cy.contains('Выберите булки').should('exist');
+    });
   });
 
   afterEach(() => {

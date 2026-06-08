@@ -1,5 +1,6 @@
 import reducer, {
   addIngredient,
+  clearConstructor,
   moveIngredient,
   removeIngredient
 } from './burgerConstructorSlice';
@@ -35,5 +36,17 @@ describe('burgerConstructor reducer', () => {
 
     expect(state.ingredients[0].name).toBe(sauce.name);
     expect(state.ingredients[1].name).toBe(main.name);
+  });
+
+  test('очищает конструктор', () => {
+    let state = reducer(undefined, addIngredient(bun));
+    state = reducer(state, addIngredient(main));
+
+    state = reducer(state, clearConstructor());
+
+    expect(state).toEqual({
+      bun: null,
+      ingredients: []
+    });
   });
 });
