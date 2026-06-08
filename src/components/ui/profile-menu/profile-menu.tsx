@@ -2,6 +2,7 @@ import React, { FC } from 'react';
 import styles from './profile-menu.module.css';
 import { NavLink } from 'react-router-dom';
 import { ProfileMenuUIProps } from './type';
+import { routes } from '../../../utils/routes';
 
 export const ProfileMenuUI: FC<ProfileMenuUIProps> = ({
   pathname,
@@ -9,7 +10,7 @@ export const ProfileMenuUI: FC<ProfileMenuUIProps> = ({
 }) => (
   <>
     <NavLink
-      to={'/profile'}
+      to={routes.profile}
       className={({ isActive }) =>
         `text text_type_main-medium text_color_inactive pt-4 pb-4 ${
           styles.link
@@ -20,7 +21,7 @@ export const ProfileMenuUI: FC<ProfileMenuUIProps> = ({
       Профиль
     </NavLink>
     <NavLink
-      to={'/profile/orders'}
+      to={routes.profileOrders}
       className={({ isActive }) =>
         `text text_type_main-medium text_color_inactive pt-4 pb-4 ${
           styles.link
@@ -36,7 +37,7 @@ export const ProfileMenuUI: FC<ProfileMenuUIProps> = ({
       Выход
     </button>
     <p className='pt-20 text text_type_main-default text_color_inactive'>
-      {pathname === '/profile'
+      {pathname === routes.profile
         ? 'В этом разделе вы можете изменить свои персональные данные'
         : 'В этом разделе вы можете просмотреть свою историю заказов'}
     </p>
